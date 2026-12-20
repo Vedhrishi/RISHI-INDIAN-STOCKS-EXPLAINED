@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop website</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex">
+<style>
+  :root { --c: #c2410c; --c2: #fff7ed; --ink: #1c1917; --muted: #57534e; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fafaf9; line-height: 1.55; }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.hero { background: linear-gradient(160deg, var(--c), #7c2d12); color: #fff; padding: 56px 0 64px; }
+  .tag { display: inline-block; background: rgba(255,255,255,.18); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+  h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.1; margin: 14px 0 10px; }
+  .lead { font-size: 18px; opacity: .92; max-width: 560px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 16px; }
+  .wa { background: #22c55e; color: #fff; } .call { background: #fff; color: var(--c); } .dir { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.5); }
+  section { padding: 44px 0; }
+  h2 { font-size: 26px; margin-bottom: 18px; }
+  .open { display: inline-block; margin-top: 18px; font-weight: 700; padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card b { display: block; font-size: 17px; } .price { color: var(--c); font-weight: 800; margin-top: 6px; } .card p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .photos div { aspect-ratio: 4/3; border-radius: 12px; background: var(--c2) center/cover; display: flex; align-items: flex-end; padding: 8px; font-size: 13px; color: var(--muted); }
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  table { width: 100%; border-collapse: collapse; } td { padding: 7px 0; border-bottom: 1px solid #e7e5e4; } td:last-child { text-align: right; font-weight: 600; }
+  .today td { color: var(--c); }
+  iframe { width: 100%; height: 280px; border: 0; border-radius: 14px; }
+  .reviews { background: var(--c2); }
+  blockquote { background: #fff; border-radius: 14px; padding: 16px 18px; font-style: italic; } blockquote span { display: block; font-style: normal; font-weight: 700; margin-top: 8px; font-size: 14px; }
+  footer { background: var(--ink); color: #d6d3d1; padding: 26px 0; font-size: 14px; }
+  .float { position: fixed; right: 16px; bottom: 16px; width: 58px; height: 58px; border-radius: 50%; background: #22c55e; color: #fff; display: grid; place-items: center; font-size: 28px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+<div style="background:#1c1917;color:#fafaf9;font-size:13px;padding:8px 14px;text-align:center">Sample website by <b>RISHI Studio</b> (demo shop, not a real business). Want one for your shop? <b>Rs 3,000</b> one time · <a href="https://wa.me/918309667535?text=Hi%2C%20I%20saw%20the%20shop%20website%20demo%20and%20want%20one%20for%20my%20shop." style="color:#4ade80">WhatsApp 8309667535</a></div>
+<header class="hero"><div class="wrap">
+  <span class="tag" id="type"></span>
+  <h1 id="name"></h1>
+  <p class="lead" id="tagline"></p>
+  <span class="open" id="openNow"></span>
+  <div class="btns">
+    <a class="btn wa" id="waBtn" target="_blank" rel="noopener">💬 WhatsApp us</a>
+    <a class="btn call" id="callBtn">📞 Call now</a>
+    <a class="btn dir" id="dirBtn" target="_blank" rel="noopener">📍 Get directions</a>
+  </div>
+</div></header>
+
+<section><div class="wrap"><h2 id="itemsTitle"></h2><div class="grid" id="items"></div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Photos</h2><div class="photos" id="photos"></div></div></section>
+<section class="reviews"><div class="wrap"><h2>What customers say</h2><div class="grid" id="reviews"></div></div></section>
+<section><div class="wrap info">
+  <div><h2>Opening hours</h2><table id="hours"></table></div>
+  <div><h2>Find us</h2><p id="address" style="margin-bottom:12px"></p><iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+/* ===== EDIT THIS BLOCK FOR EACH SHOP (everything else updates itself) ===== */
+const SHOP = {
+  name: "Sri Lakshmi Bakery",                 // demo shop, not a real business
+  type: "Bakery & Sweets",
+  tagline: "Fresh cakes, puffs and Hyderabadi biscuits, baked every morning in Suchitra.",
+  phone: "+910000000000",                     // shop's phone (digits with country code)
+  whatsapp: "910000000000",                   // WhatsApp number without +
+  whatsappText: "Hi! I saw your website and want to place an order.",
+  address: "Suchitra Circle, Quthbullapur, Hyderabad 500067",
+  mapQuery: "Suchitra Circle Hyderabad",
+  color: "#c2410c",
+  itemsTitle: "Popular items",
+  items: [
+    { name: "Black forest cake (500 g)", price: "₹450", note: "Order 2 hours ahead" },
+    { name: "Veg puff", price: "₹25", note: "Fresh at 7 am and 4 pm" },
+    { name: "Osmania biscuits (250 g)", price: "₹90", note: "Hyderabad classic" },
+    { name: "Custom birthday cakes", price: "from ₹700", note: "Your design, your message" },
+  ],
+  photos: ["Shop front", "Cake counter", "Fresh puffs", "Birthday cakes"],   // replace with image URLs
+  reviews: [
+    { text: "Best puffs near Suchitra, always fresh.", by: "Google review" },
+    { text: "Ordered a birthday cake on WhatsApp, delivered on time.", by: "Google review" },
+  ],
+  hours: { Mon: "7:00 am - 10:00 pm", Tue: "7:00 am - 10:00 pm", Wed: "7:00 am - 10:00 pm", Thu: "7:00 am - 10:00 pm", Fri: "7:00 am - 10:00 pm", Sat: "7:00 am - 10:30 pm", Sun: "7:00 am - 10:30 pm" },
+  open: [7, 22],                              // hours used for the "Open now" badge
+};
+/* ======================================================================== */
+const $ = id => document.getElementById(id);
+document.title = `${SHOP.name} | ${SHOP.type}`;
+document.querySelector('meta[name=description]').content = SHOP.tagline;
+document.documentElement.style.setProperty('--c', SHOP.color);
+$('type').textContent = SHOP.type; $('name').textContent = SHOP.name; $('tagline').textContent = SHOP.tagline;
+const wa = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(SHOP.whatsappText)}`;
+$('waBtn').href = wa; $('waFloat').href = wa; $('callBtn').href = `tel:${SHOP.phone}`;
+$('dirBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SHOP.mapQuery)}`;
+$('itemsTitle').textContent = SHOP.itemsTitle;
+$('items').innerHTML = SHOP.items.map(i => `<div class="card"><b>${i.name}</b><div class="price">${i.price}</div><p>${i.note || ''}</p></div>`).join('');
+$('photos').innerHTML = SHOP.photos.map(p => p.startsWith('http') ? `<div style="background-image:url('${p}')"></div>` : `<div>📷 ${p}</div>`).join('');
+$('reviews').innerHTML = SHOP.reviews.map(r => `<blockquote>"${r.text}"<span>${r.by}</span></blockquote>`).join('');
+const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], today = days[new Date().getDay()];
+$('hours').innerHTML = Object.entries(SHOP.hours).map(([d, h]) => `<tr class="${d === today ? 'today' : ''}"><td>${d}</td><td>${h}</td></tr>`).join('');
+const hr = new Date().getHours(); $('openNow').textContent = hr >= SHOP.open[0] && hr < SHOP.open[1] ? '🟢 Open now' : '🔴 Closed now';
+$('address').textContent = SHOP.address;
+$('map').src = `https://maps.google.com/maps?q=${encodeURIComponent(SHOP.mapQuery)}&output=embed`;
+$('foot').innerHTML = `© ${new Date().getFullYear()} ${SHOP.name} · ${SHOP.address}`;
+</script>
+</body>
+</html>
