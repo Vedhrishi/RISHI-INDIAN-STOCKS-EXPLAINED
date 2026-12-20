@@ -64,14 +64,23 @@ const form = document.getElementById('waitlist'), msg = document.getElementById(
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
   const email = form.querySelector('input').value.trim();
+  if (form.querySelector('input[name=website]')?.value || Date.now() - (window.__wl || 0) < 8000) return;   // honeypot + cooldown
+  window.__wl = Date.now();
+  let ok = false;
   if (supabase) {
-    if (form.querySelector('input[name=website]')?.value || Date.now() - (window.__wl || 0) < 8000) return;   // honeypot + cooldown
-    window.__wl = Date.now();
-    const { error } = await supabase.from('course_waitlist').insert({ email }, { returning: 'minimal' });
-    const ok = !error || error.code === '23505';                                                          // already on the list = success, no email probing
-    msg.textContent = ok ? "You're on the list! We'll email you when the course opens." : 'Something went wrong, please try again.';
-  } else {
-    msg.textContent = "Thanks! The waitlist opens once the site is connected to Supabase.";
+    try {
+      const { error } = await supabase.from('course_waitlist').insert({ email }, { returning: 'minimal' });
+      ok = !error || error.code === '23505';                                                              // already on the list = success, no email probing
+    } catch (e) { ok = false; }
   }
-  if (!msg.textContent.startsWith('Something')) form.reset();
+  if (ok) {
+    msg.textContent = "You're on the list! We'll email you when the course opens.";
+  } else {
+    // database unreachable: fall back to a pre-filled email, like the sales pages, so no sign-up is lost
+    const to = 'vedhrishi54@gmail.com', subject = 'Course waitlist: Trading with Discipline';
+    const body = `Please add me to the RISHI course waitlist.\n\nEmail: ${email}\n\nSent from ${location.href.split('#')[0]}`;
+    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    msg.textContent = 'Your email app is opening. Press Send to join the waitlist.';
+  }
+  form.reset();
 });
