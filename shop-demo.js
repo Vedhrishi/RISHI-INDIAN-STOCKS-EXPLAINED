@@ -18,8 +18,8 @@ const SHOP = {
   ],
   photos: ["Shop front", "Cake counter", "Fresh puffs", "Birthday cakes"],   // replace with image URLs
   reviews: [
-    { text: "Best puffs near Suchitra, always fresh.", by: "Google review" },
-    { text: "Ordered a birthday cake on WhatsApp, delivered on time.", by: "Google review" },
+    { text: "Best puffs near Suchitra, always fresh.", by: "Sample review (demo shop)" },
+    { text: "Ordered a birthday cake on WhatsApp, delivered on time.", by: "Sample review (demo shop)" },
   ],
   hours: { Mon: "7:00 am - 10:00 pm", Tue: "7:00 am - 10:00 pm", Wed: "7:00 am - 10:00 pm", Thu: "7:00 am - 10:00 pm", Fri: "7:00 am - 10:00 pm", Sat: "7:00 am - 10:30 pm", Sun: "7:00 am - 10:30 pm" },
   open: [7, 22],                              // hours used for the "Open now" badge
