@@ -4,7 +4,6 @@ How the **RISHI | Indian Stocks Explained** channel is produced and published on
 same workflow with **your own accounts and API keys**.
 
 [![CI](https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED/actions/workflows/ci.yml/badge.svg)](https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 ## One file, one command
 Download **one file**, [`rishi_setup.py`](rishi_setup.py), and run it. It needs only Python 3.10+ (and `ffmpeg`). It downloads the
@@ -91,4 +90,4 @@ CI runs the same on every push.
 Issues and pull requests are welcome. See [SECURITY.md](SECURITY.md) for how to report a vulnerability and what must never be committed.
 
 ## License
-MIT for everything under `automation/` (see [LICENSE](LICENSE)). The rest of the repository is covered by the license in the repository root.
+All rights reserved; view only (see [LICENSE](LICENSE)). Copies released earlier under MIT keep those rights.

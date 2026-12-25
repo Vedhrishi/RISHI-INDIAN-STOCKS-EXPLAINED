@@ -31,7 +31,7 @@ curl -fsSLO https://raw.githubusercontent.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPL
 ```
 [Download `rishi_setup.py`](https://raw.githubusercontent.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED/master/automation/rishi_setup.py) | [Latest release (ZIP)](https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED/releases/latest) | [Read the guide](automation/README.md) | [Browse the code](automation/)
 
-You bring your own API keys; nothing is bundled. MIT licensed (the `automation/` folder only).
+You bring your own API keys; nothing is bundled. View only; all rights reserved.
 
 ## Structure
 ```
